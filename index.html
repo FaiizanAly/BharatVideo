@@ -11,8 +11,11 @@
   <title>BharatVideo – India's Own Video Platform</title>
   <meta name="theme-color" content="#FF5722">
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+  <link rel="icon" href="assets/icon.svg">
+  <link rel="stylesheet" href="glass.css">
+  <script src="glass.js"></script>
 </head>
 
 <body>
@@ -58,7 +61,7 @@
   <aside id="sidebar" class="sidebar" aria-label="Site navigation">
 
     <div class="sb-section">
-      <a href="index.html" class="sb-item active" aria-current="page">
+      <a href="index.html" class="sb-item active" aria-current="page" data-tooltip="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
           <polyline points="9 22 9 12 15 12 15 22"/>
@@ -66,14 +69,14 @@
         <span class="item-label">Home</span>
       </a>
 
-      <a href="shorts.html" class="sb-item">
+      <a href="shorts.html" class="sb-item" data-tooltip="Shorts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/>
         </svg>
         <span class="item-label">Shorts</span>
       </a>
 
-      <a href="#" class="sb-item">
+      <a href="index.html#main-video-grid" class="sb-item" data-tooltip="Trending">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
           <polyline points="17 6 23 6 23 12"/>
@@ -88,14 +91,14 @@
     <div class="sb-section">
       <p class="sb-section-label">Your Library</p>
 
-      <button class="sb-item" data-auth="subscribe">
+      <button class="sb-item" data-auth="subscribe" data-tooltip="Subscriptions">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 4H2v16h20V4z"/><path d="M22 4l-10 9L2 4"/>
         </svg>
         <span class="item-label">Subscriptions</span>
       </button>
 
-      <button class="sb-item" data-auth="history">
+      <button class="sb-item" data-auth="history" data-tooltip="History">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 6 12 12 16 14"/>
@@ -103,7 +106,7 @@
         <span class="item-label">History</span>
       </button>
 
-      <button class="sb-item" data-auth="watchlater">
+      <button class="sb-item" data-auth="watchlater" data-tooltip="Watch Later">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"/>
           <polyline points="12 8 12 12 14 14"/>
@@ -111,14 +114,14 @@
         <span class="item-label">Watch Later</span>
       </button>
 
-      <button class="sb-item" data-auth="like">
+      <button class="sb-item" data-auth="like" data-tooltip="Liked Videos">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
         </svg>
         <span class="item-label">Liked Videos</span>
       </button>
 
-      <button class="sb-item" data-auth="playlist">
+      <button class="sb-item" data-auth="playlist" data-tooltip="Playlists">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="8" y1="6" x2="21" y2="6"/>
           <line x1="8" y1="12" x2="21" y2="12"/>
@@ -136,7 +139,7 @@
     <div class="sb-section">
       <p class="sb-section-label">Explore</p>
 
-      <a href="#" class="sb-item">
+      <a href="index.html#chips-bar" class="sb-item" data-tooltip="Categories">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
           <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
@@ -144,16 +147,9 @@
         <span class="item-label">Categories</span>
       </a>
 
-      <a href="#" class="sb-item">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="2" y1="12" x2="22" y2="12"/>
-          <path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/>
-        </svg>
-        <span class="item-label">Languages</span>
-      </a>
+      
 
-      <a href="#" class="sb-item">
+      <a href="index.html#creators-strip" class="sb-item" data-tooltip="Creators">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
         </svg>
@@ -210,6 +206,14 @@
         <button class="search-btn" aria-label="Submit search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+        <button id="voice-search-btn" class="voice-search-btn" aria-label="Search by voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path d="M19 10v2a7 7 0 01-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+            <line x1="8" y1="23" x2="16" y2="23"/>
           </svg>
         </button>
       </div>
@@ -281,7 +285,7 @@
       <!-- Featured Videos -->
       <div class="section-row">
         <h2 class="section-title">Featured</h2>
-        <a href="#" class="section-link">See all</a>
+        
       </div>
       <div id="featured-grid" class="featured-grid" aria-label="Featured videos">
         <!-- Populated by script.js -->
@@ -290,7 +294,7 @@
       <!-- Popular Creators -->
       <div class="section-row">
         <h2 class="section-title">Popular Creators</h2>
-        <a href="#" class="section-link">See all</a>
+        
       </div>
       <div id="creators-strip" class="creators-strip" role="list" aria-label="Popular creators">
         <!-- Populated by script.js -->
@@ -298,7 +302,7 @@
 
       <!-- Shorts Preview -->
       <div class="section-row">
-        <h2 class="section-title">⚡ Shorts</h2>
+        <h2 class="section-title">Shorts</h2>
         <a href="shorts.html" class="section-link">View all</a>
       </div>
       <div id="shorts-preview" class="shorts-preview" aria-label="Short videos">
@@ -307,17 +311,26 @@
 
       <!-- Main Video Grid -->
       <div class="section-row">
-        <h2 class="section-title">Trending in India 🔥</h2>
-        <a href="#" class="section-link">View all</a>
+        <h2 class="section-title">Trending in India</h2>
+        
       </div>
       <div id="main-video-grid" class="video-grid" aria-label="Trending videos">
+        <!-- Populated by script.js -->
+      </div>
+
+      <!-- Latest Uploads -->
+      <div class="section-row">
+        <h2 class="section-title">Latest Uploads</h2>
+        
+      </div>
+      <div id="latest-grid" class="video-grid" aria-label="Latest uploaded videos">
         <!-- Populated by script.js -->
       </div>
 
       <!-- More to Explore -->
       <div class="section-row">
         <h2 class="section-title">More to Explore</h2>
-        <a href="#" class="section-link">View all</a>
+        
       </div>
       <div id="more-grid" class="video-grid" aria-label="More videos">
         <!-- Populated by script.js -->
@@ -348,7 +361,7 @@
       </p>
 
       <!-- Line 2: Copyright -->
-      <p class="footer-copy-line">© 2026 BharatVideo Pvt. Ltd.</p>
+      <p class="footer-copy-line">© 2026 BharatVideo</p>
 
     </footer>
 

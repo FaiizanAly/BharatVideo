@@ -1,4 +1,4 @@
-﻿# 🎬 BharatVideo – India's Own Video Platform
+# 🎬 BharatVideo – India's Own Video Platform
 
 > A modern, YouTube-style video streaming frontend — built entirely with **HTML, CSS & Vanilla JavaScript** — designed specifically for India.
 
@@ -10,9 +10,17 @@
 
 ---
 
+## Glass UI edition
+
+Extract the complete ZIP and open **index.html**. For shared browser storage across pages, run `python -m http.server 8000 --bind 127.0.0.1` in the extracted folder and visit http://127.0.0.1:8000/.
+
+The top-right appearance button cycles through System, Light and Dark. The site stores the choice locally when storage is available. The bottom dock appears on narrow screens. Selected surfaces use SVG displacement to simulate refraction where supported. Blur, translucency and highlights provide the fallback.
+
+This is a UI demo. Use fictional details and any six digits for the demo OTP. No account is created and no verification email is sent. Shorts are poster previews. Video titles and counts are illustrative. The external sample clips need internet access, may be unavailable and do not match the titles.
+
 ## 📌 What is BharatVideo?
 
-**BharatVideo** is a production-quality frontend prototype of an Indian video-sharing platform — inspired by YouTube, built for Bharat.
+**BharatVideo** is a frontend prototype of an Indian video-sharing platform — inspired by YouTube, built for Bharat.
 
 No frameworks. No libraries. No build tools. Just clean, handcrafted **HTML + CSS + JavaScript**.
 
@@ -35,7 +43,7 @@ When you open BharatVideo, you immediately see a live video feed — just like Y
 
 ### 📺 Watch Page
 - **Real HTML5 `<video>` player** with native controls (play, pause, seek, volume, fullscreen, Picture-in-Picture)
-- Videos loaded from copyright-free Google GTv CDN
+- Remote sample video URLs are configured for the watch page
 - Language badge (Hindi / English / Hindi + English)
 - Like, Share, Save to Watch Later action pills
 - Subscribe / Subscribed toggle button
@@ -85,8 +93,11 @@ BharatVideo/
 ├── get-started.html      # Sign up page
 ├── forgot-password.html  # Forgot password page
 ├── otp.html              # OTP verification page
-├── style.css             # Entire design system (2200+ lines)
-└── script.js             # All logic, routing & data (1247 lines)
+├── assets/               # Logo and featured illustrations
+├── glass.css             # Glass surfaces and responsive controls
+├── glass.js              # Theme, refraction and mobile dock
+├── style.css             # Base styles
+└── script.js             # Page logic and demo data
 ```
 
 ---
@@ -98,14 +109,12 @@ BharatVideo/
 | Structure | HTML5 (Semantic — nav, main, aside, article, footer) |
 | Styling | Vanilla CSS (Design tokens, Grid, Flexbox, Custom properties) |
 | Logic | Vanilla JavaScript (ES2020+, strict mode, no frameworks) |
-| Fonts | Google Fonts — Inter |
-| Video | Google GTv CDN (public domain sample videos) |
+| Fonts | System font stack |
+| Video | Remote demo media |
 | Icons | Inline SVG (no icon library dependency) |
 
 > **Zero dependencies. Zero build steps. Zero frameworks. Open in browser and go.**
 
----
-[Live Site](https://bharatvideo.vercel.app/)
 ---
 
 ## 🚀 Getting Started
@@ -241,8 +250,6 @@ Made with ❤️ in India
 
 | Resource | Source |
 |---|---|
-| Sample Videos | [Google GTv Bucket](https://goo.gl/maps/HQTkbEe7cPz) (CC-licensed / Public Domain) |
-| Font | [Inter](https://fonts.google.com/specimen/Inter) — Google Fonts |
 | Icons | Custom inline SVG |
 
 ---

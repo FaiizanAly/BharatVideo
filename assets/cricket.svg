@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs>
+<linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#101e50"/><stop offset=".52" stop-color="#4775b1"/><stop offset=".79" stop-color="#ff9957"/><stop offset="1" stop-color="#fa402d"/></linearGradient>
+<radialGradient id="ball" cx=".32" cy=".21" r=".79"><stop stop-color="#ffb698"/><stop offset=".28" stop-color="#ff4437"/><stop offset=".69" stop-color="#c90c2f"/><stop offset=".92" stop-color="#490727"/><stop offset="1" stop-color="#f06a51"/></radialGradient>
+<pattern id="led" width="16" height="16" patternUnits="userSpaceOnUse"><circle r="5" cx="8" cy="8" fill="white"/></pattern>
+<pattern id="stands" width="49" height="18" patternUnits="userSpaceOnUse"><path stroke="#ffb67d" stroke-width="4" d="M0 6h5m10 9h8m13-8h3"/><path stroke="white" stroke-width="3" d="M6 13h4M23 5h5m15 8h3"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0H960V540H0z"/>
+<circle cx="767" cy="286" r="108" fill="#ffe69d"/>
+<g transform="translate(800 135) rotate(16)"><path stroke="#222651" stroke-width="14" d="M0 0V256"/><rect x="-80" y="-32" width="160" height="64" fill="url(#led)"/></g>
+<path fill="#0a163e" d="M0 255Q480 455 960 240V540H0z"/>
+<path fill="url(#stands)" d="M0 270Q480 470 960 255V540H0z"/>
+<path stroke="#9beaff" stroke-width="6" fill="none" d="M0 326Q480 520 960 310"/>
+<g fill="white" font-family="Arial,sans-serif" font-weight="900" transform="translate(65 178) skewX(-10)"><text font-size="114">IPL</text><text y="104" font-size="122" fill="#ffdc71">2026</text></g>
+<g transform="translate(580 182) rotate(37)"><circle r="147" fill="url(#ball)"/><path stroke="#6c1021" stroke-width="13" d="M0 -147V147"/><path stroke="#ffebcf" fill="none" stroke-width="5" stroke-dasharray="8 5" d="M-14 -146V146M14 -146V146M-23 -144V144M23 -144V144"/><path stroke="#f89670" stroke-width="3" d="M0 -147V147"/></g>
+</svg>

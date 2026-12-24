@@ -4,7 +4,6 @@
    Clean · Modern · YouTube-Inspired
    ================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 /* ─── CSS Custom Properties ─── */
 :root {
@@ -2226,4 +2225,211 @@ body.sb-open .sidebar .sb-item { justify-content: flex-start; }
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+}
+
+
+/* =================================================
+   VOICE SEARCH BUTTON
+   ================================================= */
+
+.voice-search-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tx-2);
+  transition: background var(--t-fast), color var(--t-fast);
+  flex-shrink: 0;
+  position: relative;
+}
+.voice-search-btn:hover { background: var(--bg-hover); color: var(--tx-1); }
+.voice-search-btn svg { width: 20px; height: 20px; }
+
+/* Pulsing ring while listening */
+.voice-search-btn.listening { color: var(--brand); }
+.voice-search-btn.listening::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--r-full);
+  border: 2px solid var(--brand);
+  animation: voicePulse 1s ease infinite;
+}
+@keyframes voicePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.2); }
+}
+
+
+/* =================================================
+   PLAY OVERLAY ON VIDEO CARD HOVER
+   ================================================= */
+
+.v-play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0);
+  transition: background var(--t-base);
+  pointer-events: none;
+}
+.v-play-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-full);
+  background: rgba(255,255,255,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--t-base), transform var(--t-base);
+  color: #111;
+}
+.v-play-circle svg { width: 22px; height: 22px; margin-left: 3px; }
+
+.v-card:hover .v-play-overlay { background: rgba(0,0,0,0.18); }
+.v-card:hover .v-play-circle  { opacity: 1; transform: scale(1); }
+
+
+/* =================================================
+   CARD STAGGER ENTER ANIMATION
+   ================================================= */
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-enter {
+  animation: cardEnter 0.4s ease both;
+  animation-delay: calc(var(--card-i, 0) * 50ms);
+}
+
+
+/* =================================================
+   SKELETON LOADER CARDS
+   ================================================= */
+
+@keyframes skeletonShimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+
+.sk-shimmer {
+  background: linear-gradient(90deg,
+    var(--bg-active) 25%,
+    var(--bg-hover)  50%,
+    var(--bg-active) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+
+.v-card-skeleton {
+  display: block;
+  cursor: default;
+}
+.sk-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--bg-active) 25%, var(--bg-hover) 50%, var(--bg-active) 75%);
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+.sk-body {
+  display: flex;
+  gap: var(--s3);
+  padding: var(--s3) var(--s1) 0;
+}
+.sk-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-full);
+  flex-shrink: 0;
+  background: linear-gradient(90deg, var(--bg-active) 25%, var(--bg-hover) 50%, var(--bg-active) 75%);
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+.sk-lines { flex: 1; display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.sk-line {
+  border-radius: var(--r-xs);
+  background: linear-gradient(90deg, var(--bg-active) 25%, var(--bg-hover) 50%, var(--bg-active) 75%);
+  background-size: 800px 100%;
+  animation: skeletonShimmer 1.4s ease infinite;
+}
+.sk-line--title { height: 14px; width: 90%; }
+.sk-line--sub   { height: 12px; width: 60%; animation-delay: 0.1s; }
+.sk-line--meta  { height: 11px; width: 45%; animation-delay: 0.2s; }
+
+
+/* =================================================
+   SCROLL-TRIGGERED SECTION REVEAL
+   ================================================= */
+
+.section-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* =================================================
+   SIDEBAR MINI-MODE TOOLTIPS
+   ================================================= */
+
+/* Tooltip shown when hovering a sidebar item in mini mode (sb-open NOT active) */
+.sb-item { position: relative; }
+
+body:not(.sb-open) .sidebar .sb-item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 8px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--tx-1);
+  color: var(--bg);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: var(--r-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 200;
+  box-shadow: var(--sh-md);
+}
+body:not(.sb-open) .sidebar .sb-item:hover::after {
+  opacity: 1;
+}
+
+
+/* =================================================
+   IMPROVED CHIP ACTIVE — BRAND COLOR HIGHLIGHT
+   ================================================= */
+
+.chip.active {
+  background: var(--tx-1);
+  color: var(--bg);
+  box-shadow: var(--sh-sm);
+}
+
+/* Category chip focus ring */
+.chip:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }

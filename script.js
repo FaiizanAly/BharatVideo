@@ -86,8 +86,8 @@ const BV = {
   ],
 
   featured: [
-    { id: "f1", badge: "🔥 Trending",  title: "IPL 2026 Season Highlights – The Most Epic Moments",                   channel: "CricketBharat", views: "22.1M", time: "3 days ago",  duration: "28:12",   thumb: "linear-gradient(135deg,#1B5E20 0%,#2E7D32 40%,#1A237E 100%)" },
-    { id: "f2", badge: "🎓 Featured",  title: "Java Full Course 2026 – From Zero to Spring Boot | Code India",      channel: "Code India",    views: "5.1M",  time: "1 week ago",  duration: "2:14:30", thumb: "linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#283593 100%)" }
+    { id: "f1", badge: "Trending",  title: "IPL 2026 Season Highlights – The Most Epic Moments",                   channel: "CricketBharat", views: "22.1M", time: "3 days ago",  duration: "28:12",   thumb: "linear-gradient(135deg,#1B5E20 0%,#2E7D32 40%,#1A237E 100%)" },
+    { id: "f2", badge: "Featured",  title: "Java Full Course 2026 – From Zero to Spring Boot | Code India",      channel: "Code India",    views: "5.1M",  time: "1 week ago",  duration: "2:14:30", thumb: "linear-gradient(135deg,#0D47A1 0%,#1565C0 50%,#283593 100%)" }
   ],
 
   creators: [
@@ -224,7 +224,12 @@ function makeVideoCard(v) {
   card.setAttribute('aria-label', `${v.title} by ${v.channel}`);
   card.innerHTML = `
     <div class="v-thumb">
-      <div class="v-thumb-bg" style="background:${v.thumb}" role="img" aria-label="${v.title} thumbnail"></div>
+      <div class="v-thumb-bg poster" data-caption="${v.title.split(/[|–:]/)[0].trim().split(/\s+/).slice(0, 3).join(' ')}" style="background:${v.thumb}" role="img" aria-label="${v.title} thumbnail"></div>
+      <div class="v-play-overlay" aria-hidden="true">
+        <div class="v-play-circle">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
       <span class="v-duration">${v.duration}</span>
     </div>
     <div class="v-body">
@@ -252,7 +257,7 @@ function makeShortCard(s) {
   card.className = 'short-card';
   card.setAttribute('aria-label', `${s.title} by ${s.channel}`);
   card.innerHTML = `
-    <div class="short-bg" style="background:${s.thumb}" role="img" aria-label="${s.title}"></div>
+    <div class="short-bg poster" data-caption="${s.title.split(/[|–:]/)[0].trim().split(/\s+/).slice(0, 3).join(' ')}" style="background:${s.thumb}" role="img" aria-label="${s.title}"></div>
     <div class="short-overlay">
       <p class="short-title">${s.title}</p>
       <p class="short-ch">${s.channel}</p>
@@ -275,7 +280,7 @@ function makeShortPreviewCard(s) {
   card.className = 'sprev-card';
   card.setAttribute('aria-label', `Short: ${s.title}`);
   card.innerHTML = `
-    <div class="sprev-bg" style="background:${s.thumb}" role="img" aria-label="${s.title}"></div>
+    <div class="sprev-bg poster" data-caption="${s.title.split(/[|–:]/)[0].trim().split(/\s+/).slice(0, 3).join(' ')}" style="background:${s.thumb}" role="img" aria-label="${s.title}"></div>
     <div class="sprev-overlay">
       <p class="sprev-title">${s.title}</p>
       <p class="sprev-views">${s.views} views</p>
@@ -297,7 +302,7 @@ function makeFeaturedCard(f) {
   card.className = 'f-card fade-up';
   card.setAttribute('aria-label', `Featured: ${f.title}`);
   card.innerHTML = `
-    <div class="f-bg" style="background:${f.thumb}" role="img" aria-label="${f.title} thumbnail"></div>
+    <div class="f-bg" style="background:center / cover url('assets/${vidId === 3 ? 'cricket' : 'java'}.svg')" role="img" aria-label="${f.title} thumbnail"></div>
     <span class="f-duration">${f.duration}</span>
     <div class="f-overlay">
       <span class="f-badge">${f.badge}</span>
@@ -340,7 +345,7 @@ function makeSugCard(v) {
   card.setAttribute('aria-label', `${v.title}`);
   card.innerHTML = `
     <div class="sug-thumb-wrap">
-      <div class="sug-thumb-bg" style="background:${v.thumb}" role="img" aria-label="${v.title}"></div>
+      <div class="sug-thumb-bg poster" data-caption="${v.title.split(/[|–:]/)[0].trim().split(/\s+/).slice(0, 3).join(' ')}" style="background:${v.thumb}" role="img" aria-label="${v.title}"></div>
       <span class="sug-dur">${v.duration}</span>
     </div>
     <div class="sug-info">
@@ -356,6 +361,11 @@ function makeSugCard(v) {
    RENDER – CATEGORY CHIPS
    ================================================= */
 
+function viewCount(video) {
+  const unit = video.views.slice(-1);
+  return parseFloat(video.views) * ({K:1000,M:1000000,B:1000000000}[unit] || 1);
+}
+
 function initChips() {
   const bar = $('#chips-bar');
   if (!bar) return;
@@ -370,8 +380,12 @@ function initChips() {
       btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
       const grid     = $('#main-video-grid');
-      const filtered = cat === 'All' ? BV.videos : BV.videos.filter(v => v.category === cat);
+      const filtered = cat === 'All' ? BV.videos :
+        cat === 'Trending' ? [...BV.videos].sort((a,b) => viewCount(b) - viewCount(a)) :
+        BV.videos.filter(v => v.category === cat);
       renderGrid(grid, filtered, cat === 'All' ? '' : cat);
+      grid.previousElementSibling.querySelector('h2').textContent = cat === 'All' ? 'Trending in India' : cat;
+      (i ? grid.previousElementSibling : document.body).scrollIntoView();
     });
     bar.appendChild(btn);
   });
@@ -382,6 +396,7 @@ function initChips() {
    RENDER – GRIDS
    ================================================= */
 
+/* Build & show skeleton placeholders, then swap in real cards with stagger */
 function renderGrid(container, videos, categoryLabel) {
   if (!container) return;
   container.innerHTML = '';
@@ -393,14 +408,32 @@ function renderGrid(container, videos, categoryLabel) {
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
         </div>
-        <p class="empty-title">No videos found${categoryLabel ? ` in &ldquo;${categoryLabel}&rdquo;` : ''}</p>
+        <p class="empty-title">No videos found</p>
         <p class="empty-sub">Try a different category or search for what you're looking for.</p>
         <button class="empty-action" onclick="document.querySelector('.chip').click()">View All Videos</button>
       </div>`;
     return;
   }
-  container.classList.add('stagger');
-  videos.forEach(v => container.appendChild(makeVideoCard(v)));
+
+  // Show skeletons immediately
+  const skCount = Math.min(videos.length, 8);
+  for (let i = 0; i < skCount; i++) {
+    const sk = document.createElement('div');
+    sk.className = 'v-card-skeleton';
+    sk.innerHTML = `<div class="sk-thumb"></div><div class="sk-body"><div class="sk-avatar"></div><div class="sk-lines"><div class="sk-line sk-line--title"></div><div class="sk-line sk-line--sub"></div><div class="sk-line sk-line--meta"></div></div></div>`;
+    container.appendChild(sk);
+  }
+
+  // Replace skeletons with real cards after one paint
+  requestAnimationFrame(() => {
+    container.innerHTML = '';
+    videos.forEach((v, i) => {
+      const card = makeVideoCard(v);
+      card.style.setProperty('--card-i', i);
+      card.classList.add('card-enter');
+      container.appendChild(card);
+    });
+  });
 }
 
 function renderFeatured(container, items) {
@@ -575,6 +608,11 @@ function initSearchSuggestions() {
           v.channel.toLowerCase().includes(q) ||
           (v.category || '').toLowerCase().includes(q)
         );
+        grid.previousElementSibling.querySelector('h2').textContent = 'Search results';
+        document.querySelectorAll('.chip').forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed','false');
+        });
         renderGrid(grid, results, input.value.trim());
         grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -588,7 +626,7 @@ function initSearchSuggestions() {
     input.focus();
     // Restore full grid
     const grid = $('#main-video-grid');
-    if (grid) renderGrid(grid, BV.videos);
+    if (grid) document.querySelector('.chip')?.click();
   });
 }
 
@@ -1050,7 +1088,7 @@ function initChannelPage() {
   const page = $('#channel-page');
   if (!page) return;
 
-  const name     = decodeURIComponent(getParam('c') || '');
+  const name     = getParam('c') || '';
   const creator  = BV.creators.find(c => c.name === name) || BV.creators[0];
   const chVideos = BV.videos.filter(v => v.channel === creator.name);
   const allVids  = chVideos.length ? chVideos : BV.videos.slice(0, 8);
@@ -1186,7 +1224,7 @@ function initScrollRestore() {
   // Restore saved scroll on page load
   const key = 'bv_scroll_' + window.location.pathname;
   const saved = sessionStorage.getItem(key);
-  if (saved) {
+  if (saved && !location.search && !location.hash && performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
     // Slight delay lets the grid render before scroll
     setTimeout(() => window.scrollTo({ top: parseInt(saved, 10), behavior: 'instant' }), 80);
   }
@@ -1216,8 +1254,62 @@ function initHomepage() {
   renderCreators($('#creators-strip'),     BV.creators);
   renderShortsPreview($('#shorts-preview'), BV.shorts.slice(0, 10));
   renderGrid($('#main-video-grid'),        BV.videos);
+  // Latest Uploads — most recently added (last 8)
+  renderGrid($('#latest-grid'),            [...BV.videos].slice(-8).reverse());
+  // More to Explore — random shuffle
   renderGrid($('#more-grid'),              [...BV.videos].sort(() => Math.random() - 0.5).slice(0, 8));
   initChips();
+  initSectionReveal();
+}
+
+
+/* =================================================
+   SCROLL-TRIGGERED SECTION REVEAL
+   ================================================= */
+
+function initSectionReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const targets = $$('.section-row, .video-grid, .featured-grid, .creators-strip, .shorts-preview');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-visible');
+        io.unobserve(entry.target); // fire once
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  targets.forEach(el => { el.classList.add('section-hidden'); io.observe(el); });
+}
+
+
+/* =================================================
+   VOICE SEARCH (UI-only)
+   ================================================= */
+
+function initVoiceSearch() {
+  const btn = $('#voice-search-btn');
+  if (!btn) return;
+  on(btn, 'click', () => {
+    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+      showToast('Voice search not supported in this browser.');
+      return;
+    }
+    btn.classList.add('listening');
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const rec = new SR();
+    rec.lang = 'hi-IN';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    rec.start();
+    rec.onresult = e => {
+      const transcript = e.results[0][0].transcript;
+      const input = $('#main-search');
+      if (input) { input.value = transcript; input.dispatchEvent(new Event('input')); }
+      btn.classList.remove('listening');
+    };
+    rec.onerror = () => { btn.classList.remove('listening'); showToast('Could not hear you. Try again.'); };
+    rec.onend   = () => btn.classList.remove('listening');
+  });
 }
 
 
@@ -1243,4 +1335,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initBackToTop();
   initKeyboardShortcuts();
   initScrollRestore();
+  initVoiceSearch();
 });
